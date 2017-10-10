@@ -1,0 +1,19 @@
+@startuml
+
+participant "API Client" as c
+participant "PaperCut Server" as as
+
+c --> as : longRunningCall()
+as --> c : OK/Not OK
+
+loop until completed status is true
+
+  c --> as : getTaskStatus()
+  as --> c : completed status and message
+
+end
+
+note over c : Parse message
+
+@enduml
+
