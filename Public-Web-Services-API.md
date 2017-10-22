@@ -31,6 +31,9 @@ The `getTaskStatus()` call returns a simple structure with:
 * A boolean status result `completed` which is false until the operation is complete
 * A text string, `message`, that provides extended information on the result of the operation.
 
+_*Please note*_ that currently the  `getTaskStatus()` method does *not* take an authentication parameter,
+unlike all the other API calls.
+
 The logic is as follows
 
 [[images/getTaskStatus.png]]
