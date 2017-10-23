@@ -31,11 +31,11 @@ The `getTaskStatus()` call returns a simple structure with:
 * A boolean status result `completed` which is false until the operation is complete
 * A text string, `message`, that provides extended information on the result of the operation.
 
-_*Please note*_ that currently:
+_*Please note*_ that currently `getTaskStatus()` method :
 
-* `getTaskStatus()` method does *not* take an authentication parameter,
+* does *not* take an authentication parameter,
 unlike all the other API calls.
-* `getTaskStatus()` method will only check the status of the last job submitted. You should wait for the job to complete before starting another asynchronous method call.
+* will only check the status of the last job submitted. You should wait for the job to complete before starting another asynchronous method call.
 
 The logic is as follows
 
