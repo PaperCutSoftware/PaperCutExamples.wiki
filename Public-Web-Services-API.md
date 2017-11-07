@@ -35,5 +35,6 @@ The logic is as follows
 
 [[images/getTaskStatus.png]]
 
-See [here](https://github.com/PaperCutSoftware/PaperCutExamples/blob/master/PublicWebServicesAPI_AND_servercommandScripts/loadLotsOfData/loadSharedAcconts.py) for an example Python program than illustrates this process.
+See [here](https://github.com/PaperCutSoftware/PaperCutExamples/blob/master/PublicWebServicesAPI_AND_servercommandScripts/loadSharedAcconts.py)
+for an example Python program than illustrates this process.
 
