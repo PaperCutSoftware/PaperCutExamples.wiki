@@ -67,5 +67,5 @@ Here is the list available properties
 * `advanced-config.unauthenticated`
 * `advanced-config.charge-rates`
 * `advanced-config.charge-rates.user-must-select`
-* `advanced-config.stats.rolling-day.pages`
+* `advanced-config.stats.rolling-day.pages` (Note: Do not use this field with `set-printer-property`)
 
