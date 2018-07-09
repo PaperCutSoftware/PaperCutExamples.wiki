@@ -48,9 +48,9 @@ Here is the list available properties
 * `advanced-config.script.error-time`
 * `advanced-config.script.body`
 * `advanced-config.fail.action` (can be `PRINT_NEW_WITH_REPLAY`, `PRINT_NEW_NO_REPLAY` or `HOLD`)
-* `advanced-config.fail.reconnect.charge-to` (if `action is `PRINT_NEW_WITH_REPLAY`)
-* `advanced-config.fail.reconnect.shared-acct-id` (if `action is `PRINT_NEW_WITH_REPLAY`)
-* `advanced-config.fail.reconnect.log-user-mode` (if `action is `PRINT_NEW_WITH_REPLAY`, can be `USER_FROM_PRINT_QUEUE` or `USER_OVERRIDE` )
+* `advanced-config.fail.reconnect.charge-to` (if `action` is `PRINT_NEW_WITH_REPLAY`)
+* `advanced-config.fail.reconnect.shared-acct-id` (if `action` is `PRINT_NEW_WITH_REPLAY`)
+* `advanced-config.fail.reconnect.log-user-mode` (if `action` is `PRINT_NEW_WITH_REPLAY`, can be `USER_FROM_PRINT_QUEUE` or `USER_OVERRIDE` )
 * `advanced-config.fail.reconnect.log-user-name` (if `log-user-mode` is `USER_OVERRIDE`)
 * `advanced-config.fail.virtual-queue.override`
 * `advanced-config.hw-check.enabled`
