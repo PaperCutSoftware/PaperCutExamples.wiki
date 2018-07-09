@@ -1,5 +1,3 @@
-Introduction to using this API, with links to other resources at https://www.papercut.com/kb/Main/TopTipsForUsingThePublicWebServicesAPI
-
 # Special Note on Asynchronous Jobs
 
 Some methods, that deal with a large amount of data, do not wait for job completion
