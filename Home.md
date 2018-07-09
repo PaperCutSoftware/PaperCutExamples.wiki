@@ -8,8 +8,8 @@ In particular
 * [[Get Set Advanced Printer Properties]]
 * [[Asynchronous Jobs and Task Status]]
 
-
-If you are starting out with the web services API you will find the introduction,
-with links to other resources at https://www.papercut.com/kb/Main/TopTipsForUsingThePublicWebServicesAPI useful.
-We also have some example [[SQL Scripts]] for you to use.
+If you are starting out with the web services API you will find the Kowledge Base
+[introduction](https://www.papercut.com/kb/Main/TopTipsForUsingThePublicWebServicesAPI),
+with links to other resources, useful.
+We also have some example [SQL Scripts](https://github.com/PaperCutSoftware/PaperCutExamples/tree/master/Reports/Standard_PaperCut_Queries) for you to use.
 
