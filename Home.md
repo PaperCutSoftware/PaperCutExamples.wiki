@@ -1,6 +1,6 @@
 Welcome to the PaperCutExamples wiki!
 
-This wik provides various bits and pieces of information that might be 
+This wiki provides various pieces of information that might be 
 useful to developers interested in using some of our APIs.
 
 In particular

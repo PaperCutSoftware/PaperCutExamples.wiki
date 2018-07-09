@@ -9,15 +9,14 @@ so for example you can say
 server-command get-printer-property laptop-alec fake_printer print-stats.page-count
 ```
 
-or 
+or
 
 ```
 server-command set-printer-property laptop-alec fake_printer disabled
 ```
 
-The official documentation is a bit vague what about the available properties.
 
-Here is the complete list
+Here is the list available properties
 
 * `disabled`
 * `print-stats.job-count`
@@ -29,8 +28,8 @@ Here is the complete list
 * `custom-field-4`
 * `custom-field-5`
 * `custom-field-6`
-* `override-user-level-settings`
-* `override-user-level-settings-charge-to`
+* `advanced-config.override-user-level-settings`
+* `advanced-config.override-user-level-settings-charge-to`
 * `advanced-config.watermark.enabled`
 * `advanced-config.watermark.text`
 * `advanced-config.watermark.font-size`
@@ -41,18 +40,18 @@ Here is the complete list
 * `advanced-config.watermark.position-direction-x`
 * `advanced-config.watermark.position-direction-y`
 * `advanced-config.queue-confidentiality-mode`
-* `advanced-config.archiving.enabled`
+* `advanced-config.archiving.enabled` (but check the global advanced config key `archiving.enabled` first)
 * `advanced-config.script.enabled`
 * `advanced-config.script.disabled-reason`
 * `advanced-config.script.error-count`
 * `advanced-config.script.error-desc`
 * `advanced-config.script.error-time`
 * `advanced-config.script.body`
-* `advanced-config.fail.action`
-* `advanced-config.fail.reconnect.charge-to`
-* `advanced-config.fail.reconnect.shared-acct-id`
-* `advanced-config.fail.reconnect.log-user-mode`
-* `advanced-config.fail.reconnect.log-user-name`
+* `advanced-config.fail.action` (can be `PRINT_NEW_WITH_REPLAY`, `PRINT_NEW_NO_REPLAY` or `HOLD`)
+* `advanced-config.fail.reconnect.charge-to` (if `action is `PRINT_NEW_WITH_REPLAY`)
+* `advanced-config.fail.reconnect.shared-acct-id` (if `action is `PRINT_NEW_WITH_REPLAY`)
+* `advanced-config.fail.reconnect.log-user-mode` (if `action is `PRINT_NEW_WITH_REPLAY`, can be `USER_FROM_PRINT_QUEUE` or `USER_OVERRIDE` )
+* `advanced-config.fail.reconnect.log-user-name` (if `log-user-mode` is `USER_OVERRIDE`)
 * `advanced-config.fail.virtual-queue.override`
 * `advanced-config.hw-check.enabled`
 * `advanced-config.hw-check.adjust-mode`
