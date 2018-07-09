@@ -15,11 +15,11 @@ or
 server-command set-printer-property laptop-alec fake_printer disabled
 ```
 
-The official documentation is a bit vaugue what about the aviable properties.
+The official documentation is a bit vague what about the available properties.
 
 Here is the complete list
 
-* `disabled
+* `disabled`
 * `print-stats.job-count`
 * `print-stats.page-count`
 * `cost-model`

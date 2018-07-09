@@ -5,9 +5,8 @@ useful to developers interested in using some of our APIs.
 
 In particular
 
-* [[Public Web Services API]]
-* [[Printer Scripting API]]
-* [[Custom User Authentication and Synchronisation]]
+* [[Get Set Advanced Printer Properties]]
+* [[Asynchronous Jobs and Task Status]]
 
-In addition we also have some example [[SQL Scripts]] for you to use.
+We also have some example [[SQL Scripts]] for you to use.
 
