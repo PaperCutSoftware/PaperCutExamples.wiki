@@ -68,4 +68,4 @@ Here is the list available properties
 * `advanced-config.charge-rates`
 * `advanced-config.charge-rates.user-must-select`
 * `advanced-config.stats.rolling-day.pages` (Note: Do not use this field with `set-printer-property`)
-* `advanced-config.filter.docnames.active`. Note if this field is set to "Y" then define individual filter patterns by assigning values to config keys `fake_printer advanced-config.filter.docnames.names.<n>`, where n is the value "0" for the first filter, "1" for the second and so on.
+* `advanced-config.filter.docnames.active`. Note if this field is set to "Y" then define individual filter patterns by assigning values to config keys `advanced-config.filter.docnames.names.<n>`, where n is the value "0" for the first filter, "1" for the second and so on.
