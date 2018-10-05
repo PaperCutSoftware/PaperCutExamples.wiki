@@ -1,4 +1,5 @@
-# Using Advanced Printer Properies
+# Using Advanced Printer Propertie
+
 
 `server-command` and the web services API allow you set and get
 properties for printers.
@@ -12,9 +13,12 @@ server-command get-printer-property laptop-alec fake_printer print-stats.page-co
 or
 
 ```
-server-command set-printer-property laptop-alec fake_printer disabled
+server-command set-printer-property laptop-alec fake_printer disabled true
 ```
 
+**SPECIAL NOTE: In many instances the web services API (or server-commnand) will
+not validate the values you provide when setting properties. It is
+your responsibility to check they are correct.**
 
 Here is the list available properties
 
@@ -153,7 +157,7 @@ a set of custom costs must be defined. So for instance
 
 Additionally each paper size must be enabled with an additional attribute. For example
 
-`advanced-config.cost.pst.letter.enabled`
+* `advanced-config.cost.pst.letter.enabled`
 
 set to "`Y`". It can be set to "`N`" to disable the costs for the corresponding paper size.
 Note that the `default` paper size must also have an enabled attribute set
@@ -195,8 +199,9 @@ Alternatively this can be configured as a percentage
 See https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topics/printer-diff-charging.html#printer-charging-paper-size
 
 First define costs for a default colour and greyscale page
-`advanced-config.cost.cost.psi.grayscale.default` "0.03"
-`advanced-config.cost.cost.psi.color.default`   "0.03"
+
+* `advanced-config.cost.cost.psi.grayscale.default` "0.03"
+* `advanced-config.cost.cost.psi.color.default`   "0.03"
 
 Next define the discount for duplex (both type and  value)
 
