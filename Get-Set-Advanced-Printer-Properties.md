@@ -1,4 +1,4 @@
-# Using Advanced Printer Propertie
+# Using Advanced Printer Properties
 
 
 `server-command` and the web services API allow you set and get
@@ -75,11 +75,12 @@ Here is the list available properties
 * `advanced-config.stats.rolling-day.pages` (Note: Do not use this field with `set-printer-property`)
 * `advanced-config.filter.docnames.active`. Note if this field is set to "Y" then define individual filter patterns by assigning values to config keys `advanced-config.filter.docnames.names.<n>`, where n is the value "0" for the first filter, "1" for the second and so on.
 
-SPECIAL NOTES:
+NOTES:
 
 1. When setting the properties `advanced-config.override-no-popup-charge-shared-id` or
 `advanced-config.fail.reconnect.shared-acct-id` use the value returned from
-`getSharedAccountProperty(auth,  "account-id")` method or the corresponding `server-command get-sharedaccount-property ... account-id` command.
+`getSharedAccountProperty(auth,  "account-id")` method or the corresponding `server-command get-sharedaccount-property ... account-id` command
+(supported in PaperCut MF/NG 18.3 and above)
 
 2. The `printer-id` attribute is useful when using the PaperCut NG/MF
 [System Health interface](https://www.papercut.com/support/resources/manuals/ng-mf/common/topics/tools-monitor-system-health-api.html)
@@ -242,3 +243,158 @@ https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topic
 * `advanced-config.cost.area.duplex.value`    "0.3"
 * `advanced-config.cost.area.grayscale.type` "LESS_PER_PAGE" or "PERCENT_LESS"
 * `advanced-config.cost.area.grayscale.value` "7.5"
+
+
+
+## Device Properties supported in PaperCut MF
+
+The get/set printer properties feature can also be used to manage the
+properties associated with multi function devices in PaperCut MF.
+
+In that case instead of providing the print server name the text "__device__" is used.
+For example
+
+```
+server-command set-printer-property device dev-test-device  advanced-config.ext-device.card-no-regex '^(?:;0)?(\d{8})'
+```
+
+When you use use set-device-property or set-printer-groups command you provide the print server and printer name. If you make the print server "device" and provide the device name then there are a whole lot of device attributes you can modify. One of my next tasks is to document those as well, but here is some information.
+
+__PLEASE NOTE__:
+
+1. Not all values are valid on every device type
+2. There is little validation when using these commands that correct values are supplied. Generally you are expected to only supply valid values.
+
+
+Configuring advanced attributes, include a custom message:
+```
+server-command set-printer-property device <device-name> advanced-config.<key-name> <value>
+```
+You can get the key Advanced Config key name under the Advanced Config tab on the device page. Example:
+```
+server-command set-printer-property device LibraryCopier advanced-config.ext-device-msg.welcome-text “WELCOME”
+```
+
+You can set the device groups using the following command:
+```
+set-printer-groups device <device-name> <group_names>
+```
+
+
+Some other attributes you can edit
+
+
+### Authentication
+
+
+Boolean indicating if username/password authentication is enabled. (Y/N)
+```
+ext-device.auth-mode.username-password
+```
+
+Boolean indicating if card authentication is enabled. (Y/N)
+```
+ext-device.auth-mode.card
+```
+
+The pin is required for card. (Y/N)
+```
+ext-device.auth.pin-required-for-card
+```
+
+Boolean indicating if identity number authentication is enabled. (Y/N)
+```
+ext-device.auth-mode.identity-no
+```
+
+The auto login username for the device. <username>
+```
+ext-device.auth.auto-login-username
+```
+
+The pin is required for ID. (Y/N)
+```
+ext-device.auth.pin-required-for-id
+```
+
+Determines if the device has self-registration enabled. (Y/N)
+```
+ext-device.self-registration-enabled
+```
+
+Determines if the device has self-association with card enabled. (Y/N)
+```
+ext-device.self-association-with-card-enabled
+```
+
+Determine if the card number should be used for the username (if no username is supplied). (Y/N)
+```
+ext-device.self-registration-use-card-as-username
+```
+    * Determines whether we request the PIN for self-registration. NOTE: this pin is also used as the user's password.
+    * This is enabled by default. (Y/N)
+```
+  ext-device.self-registration-request-pin
+```
+
+If defined, only cards matching this regex are allowed to be registered.(String with REGEX)
+```
+ext-device.self-registration-allowed-card-regex
+```
+
+If defined, only cards matching this regex are allowed to be associated with existing accounts. (String with REGEX)
+```
+ext-device.self-association-allowed-card-regex
+```
+
+Determine if card swipe logout is allowed. (Y/N)
+```
+ext-device.swipe-logout-allowed
+```
+
+### Additional release options
+
+Indicates if all users should be released on login (if in secure mode and they have the credit).
+```
+ext-device.release-all-on-login
+```
+
+Specifies the mode for releasing jobs to the device when its in error (ALLOW/DISALLOW)
+```
+ext-device.allow-release-on-error
+```
+
+Specifies the list of SNMP errors treated as release error when release on error is not allowed. More info here  https://www.papercut.com/kb/Main/PreventJobReleasePrinterError
+```
+ext-device.block-release-on-error.snmp-error-list
+```
+
+
+### Other
+
+Determine if offline mode is allowed. (Y/N)
+```
+ext-device.offline-allowed
+```
+
+The delay (in seconds) between detecting a connection failure and starting offline. (integer)
+```
+ext-device.offline-delay-seconds
+```
+
+Determine if a code must be entered to unlock offline operation. (Y/N)
+```
+ext-device.offline-unlock-required
+```
+
+The code to unlock offline operation when required. (string)
+```
+ext-device.offline-unlock-code
+```
+
+### Integrated Scanning
+
+True indicates whether integrated scanning feature is enabled for the device (Y/N) WARNING, setting this prior to the device advertising it’s capabilities to the Application Server can result in a warning to be displayed on the screen.  
+```
+ext-device.integrated-scanning.enabled
+```
