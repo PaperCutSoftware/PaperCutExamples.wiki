@@ -291,6 +291,8 @@ Boolean indicating if username/password authentication is enabled. (Y/N)
 ```
 ext-device.auth-mode.username-password
 ```
+__NOTE__: You must set the value of `ext-device.auth-mode.username-password` __*before*__ you can
+set the value of `ext-device.auth-mode.card` *or* `ext-device.auth-mode.identity-no`.
 
 Boolean indicating if card authentication is enabled. (Y/N)
 ```
@@ -302,20 +304,24 @@ The pin is required for card. (Y/N)
 ext-device.auth.pin-required-for-card
 ```
 
+__NOTE__: Set the vale of `ext-device.auth-mode.card` before setting the value of `ext-device.auth.pin-required-for-card`
+
 Boolean indicating if identity number authentication is enabled. (Y/N)
 ```
 ext-device.auth-mode.identity-no
-```
-
-The auto login username for the device. <username>
-```
-ext-device.auth.auto-login-username
 ```
 
 The pin is required for ID. (Y/N)
 ```
 ext-device.auth.pin-required-for-id
 ```
+__NOTE__: Set the vale of `ext-device.auth-mode.identity-no` before setting the value of `ext-device.auth.pin-required-for-id`
+
+The auto login username for the device. <username>
+```
+ext-device.auth.auto-login-username
+```
+
 
 Determines if the device has self-registration enabled. (Y/N)
 ```
