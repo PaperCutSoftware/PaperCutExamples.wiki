@@ -251,14 +251,12 @@ https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topic
 The get/set printer properties feature can also be used to manage the
 properties associated with multi function devices in PaperCut MF.
 
-In that case instead of providing the print server name the text "__device__" is used.
+In that case instead of providing the print server name the text "__`device`__" is used.
 For example
 
 ```
 server-command set-printer-property device dev-test-device  advanced-config.ext-device.card-no-regex '^(?:;0)?(\d{8})'
 ```
-
-When you use use set-device-property or set-printer-groups command you provide the print server and printer name. If you make the print server "device" and provide the device name then there are a whole lot of device attributes you can modify. One of my next tasks is to document those as well, but here is some information.
 
 __PLEASE NOTE__:
 
@@ -280,12 +278,9 @@ You can set the device groups using the following command:
 set-printer-groups device <device-name> <group_names>
 ```
 
-
-Some other attributes you can edit
-
+The attributes can be grouped under the following headings:
 
 ### Authentication
-
 
 Boolean indicating if username/password authentication is enabled. (Y/N)
 ```
@@ -321,7 +316,6 @@ The auto login username for the device. <username>
 ```
 ext-device.auth.auto-login-username
 ```
-
 
 Determines if the device has self-registration enabled. (Y/N)
 ```
