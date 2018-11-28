@@ -284,52 +284,52 @@ The attributes can be grouped under the following headings:
 
 Boolean indicating if username/password authentication is enabled. (Y/N)
 ```
-ext-device.auth-mode.username-password
+advanced-config.ext-device.auth-mode.username-password
 ```
 __NOTE__: You must set the value of `ext-device.auth-mode.username-password` __*before*__ you can
 set the value of `ext-device.auth-mode.card` *or* `ext-device.auth-mode.identity-no`.
 
 Boolean indicating if card authentication is enabled. (Y/N)
 ```
-ext-device.auth-mode.card
+advanced-config.ext-device.auth-mode.card
 ```
 
 The pin is required for card. (Y/N)
 ```
-ext-device.auth.pin-required-for-card
+advanced-config.ext-device.auth.pin-required-for-card
 ```
 
-__NOTE__: Set the vale of `ext-device.auth-mode.card` before setting the value of `ext-device.auth.pin-required-for-card`
+__NOTE__: Set the vale of `ext-device.auth-mode.card` before setting the value of `advanced-config.ext-device.auth.pin-required-for-card`
 
 Boolean indicating if identity number authentication is enabled. (Y/N)
 ```
-ext-device.auth-mode.identity-no
+advanced-config.ext-device.auth-mode.identity-no
 ```
 
 The pin is required for ID. (Y/N)
 ```
-ext-device.auth.pin-required-for-id
+advanced-config.ext-device.auth.pin-required-for-id
 ```
 __NOTE__: Set the vale of `ext-device.auth-mode.identity-no` before setting the value of `ext-device.auth.pin-required-for-id`
 
 The auto login username for the device. <username>
 ```
-ext-device.auth.auto-login-username
+advanced-config.ext-device.auth.auto-login-username
 ```
 
 Determines if the device has self-registration enabled. (Y/N)
 ```
-ext-device.self-registration-enabled
+advanced-config.ext-device.self-registration-enabled
 ```
 
 Determines if the device has self-association with card enabled. (Y/N)
 ```
-ext-device.self-association-with-card-enabled
+advanced-config.ext-device.self-association-with-card-enabled
 ```
 
 Determine if the card number should be used for the username (if no username is supplied). (Y/N)
 ```
-ext-device.self-registration-use-card-as-username
+advanced-config.ext-device.self-registration-use-card-as-username
 ```
     * Determines whether we request the PIN for self-registration. NOTE: this pin is also used as the user's password.
     * This is enabled by default. (Y/N)
@@ -339,34 +339,34 @@ ext-device.self-registration-use-card-as-username
 
 If defined, only cards matching this regex are allowed to be registered.(String with REGEX)
 ```
-ext-device.self-registration-allowed-card-regex
+advanced-config.ext-device.self-registration-allowed-card-regex
 ```
 
 If defined, only cards matching this regex are allowed to be associated with existing accounts. (String with REGEX)
 ```
-ext-device.self-association-allowed-card-regex
+advanced-config.ext-device.self-association-allowed-card-regex
 ```
 
 Determine if card swipe logout is allowed. (Y/N)
 ```
-ext-device.swipe-logout-allowed
+advanced-config.ext-device.swipe-logout-allowed
 ```
 
 ### Additional release options
 
 Indicates if all users should be released on login (if in secure mode and they have the credit).
 ```
-ext-device.release-all-on-login
+advanced-config.ext-device.release-all-on-login
 ```
 
 Specifies the mode for releasing jobs to the device when its in error (ALLOW/DISALLOW)
 ```
-ext-device.allow-release-on-error
+advanced-config.ext-device.allow-release-on-error
 ```
 
 Specifies the list of SNMP errors treated as release error when release on error is not allowed. More info here  https://www.papercut.com/kb/Main/PreventJobReleasePrinterError
 ```
-ext-device.block-release-on-error.snmp-error-list
+advanced-config.ext-device.block-release-on-error.snmp-error-list
 ```
 
 
@@ -374,27 +374,27 @@ ext-device.block-release-on-error.snmp-error-list
 
 Determine if offline mode is allowed. (Y/N)
 ```
-ext-device.offline-allowed
+advanced-config.ext-device.offline-allowed
 ```
 
 The delay (in seconds) between detecting a connection failure and starting offline. (integer)
 ```
-ext-device.offline-delay-seconds
+advanced-config.ext-device.offline-delay-seconds
 ```
 
 Determine if a code must be entered to unlock offline operation. (Y/N)
 ```
-ext-device.offline-unlock-required
+advanced-config.ext-device.offline-unlock-required
 ```
 
 The code to unlock offline operation when required. (string)
 ```
-ext-device.offline-unlock-code
+advanced-config.ext-device.offline-unlock-code
 ```
 
 ### Integrated Scanning
 
 True indicates whether integrated scanning feature is enabled for the device (Y/N) WARNING, setting this prior to the device advertising it’s capabilities to the Application Server can result in a warning to be displayed on the screen.  
 ```
-ext-device.integrated-scanning.enabled
+advanced-config.ext-device.integrated-scanning.enabled
 ```
