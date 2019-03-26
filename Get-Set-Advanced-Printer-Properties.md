@@ -299,7 +299,7 @@ The pin is required for card. (Y/N)
 advanced-config.ext-device.auth.pin-required-for-card
 ```
 
-__NOTE__: Set the vale of `ext-device.auth-mode.card` before setting the value of `advanced-config.ext-device.auth.pin-required-for-card`
+__NOTE__: Set the value of `ext-device.auth-mode.card` before setting the value of `advanced-config.ext-device.auth.pin-required-for-card`
 
 Boolean indicating if identity number authentication is enabled. (Y/N)
 ```
@@ -310,7 +310,7 @@ The pin is required for ID. (Y/N)
 ```
 advanced-config.ext-device.auth.pin-required-for-id
 ```
-__NOTE__: Set the vale of `ext-device.auth-mode.identity-no` before setting the value of `ext-device.auth.pin-required-for-id`
+__NOTE__: Set the value of `ext-device.auth-mode.identity-no` before setting the value of `ext-device.auth.pin-required-for-id`
 
 The auto login username for the device. <username>
 ```
