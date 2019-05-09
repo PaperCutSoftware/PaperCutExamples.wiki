@@ -372,6 +372,13 @@ advanced-config.ext-device.block-release-on-error.snmp-error-list
 
 ### Other
 
+Self-associate a card with the secondary ID field,
+as described [here](https://www.papercut.com/kb/Main/SelfAssociateSecondaryIDField)
+
+```
+advanced-config.ext-device.card-self-association.use-secondary-card-number
+```
+
 Determine if offline mode is allowed. (Y/N)
 ```
 advanced-config.ext-device.offline-allowed
@@ -388,8 +395,15 @@ advanced-config.ext-device.offline-unlock-required
 ```
 
 The code to unlock offline operation when required. (string)
+
 ```
 advanced-config.ext-device.offline-unlock-code
+```
+
+You should also review the following global setting
+
+```
+[ext-device.allow-new-pin-for-id-num](https://www.papercut.com/kb/Main/CardLessAuthentication)
 ```
 
 ### Integrated Scanning
