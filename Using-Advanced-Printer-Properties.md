@@ -1,5 +1,5 @@
 `server-command` and the web services API allow you set and get
-properties for printers and [devices](http://wwww.github.com).
+properties for printers and [devices](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-and-applying-changes-to-devices).
 
 ```
 server-command get/set-printer-property <print server> <printer name> [<value>]
