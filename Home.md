@@ -5,7 +5,7 @@ useful to developers interested in using some of our APIs.
 
 In particular
 
-* [[Get Set Advanced Printer Properties]]
+* [[Using Advanced Printer Properties]]
 * [[Asynchronous Jobs and Task Status]]
 
 If you are starting out with the web services API you will find the Kowledge Base
