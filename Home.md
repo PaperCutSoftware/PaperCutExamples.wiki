@@ -13,3 +13,7 @@ If you are starting out with the web services API you will find the Kowledge Bas
 with links to other resources, useful.
 We also have some example [SQL Scripts](https://github.com/PaperCutSoftware/PaperCutExamples/tree/master/Reports/Standard_PaperCut_Queries) for you to use.
 
+
+Done with the power of VS Code
+
+
