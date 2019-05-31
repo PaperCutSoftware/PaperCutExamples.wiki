@@ -5,8 +5,8 @@ useful to developers interested in using some of our APIs.
 
 In particular
 
-* [[Get Set Advanced Printer Properties]]
 * [[Asynchronous Jobs and Task Status]]
+* [[Using Advanced Printer Properties]]
 
 If you are starting out with the web services API you will find the Kowledge Base
 [introduction](https://www.papercut.com/kb/Main/TopTipsForUsingThePublicWebServicesAPI),
