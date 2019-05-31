@@ -1,6 +1,3 @@
-# Using Advanced Printer Properties
-
-
 `server-command` and the web services API allow you set and get
 properties for printers and [devices](http://wwww.github.com).
 
