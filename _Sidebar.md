@@ -1,4 +1,5 @@
 * [[Asynchronous Jobs and Task Status]]
 * [[Using Advanced Printer Properties]]
    * [[Using Cost Models]]
-   * [[Configuring And Applying Changes To Devices]]
+   * [[Configuring-Printer-Changes]]
+   * [[Configuring-And-Applying-Device-Changes]]
