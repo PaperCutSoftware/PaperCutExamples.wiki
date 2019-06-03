@@ -2,7 +2,7 @@ The get/set printer properties feature can also be used to manage the
 properties associated with multi function devices in PaperCut MF.
 
 __NOTE__:
-In that case instead of providing the print server name the text "__`device`__" is used.
+In that case instead of providing the print server name the text __`device`__ is used.
 For example
 
 ```
