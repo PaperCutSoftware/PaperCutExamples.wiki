@@ -39,7 +39,6 @@ User-defined names that can represent any data that would find useful for printe
 
 E.g: Asset number, lease period, device status, date of acquisition, last maintenance date, department ownership, etc.
 
-
 ```
 server-command set-printer-property laptop-alec fake_printer custom-field-<1-6> "Asset Number: XXXX-XXX-XXX-XX"
 ```
@@ -70,14 +69,14 @@ server-command get-shared-account-property Physics account-id
 And enter 
 
 ```
- server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-charge-shared-id <account number>
+ server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-charge-shared-id <account id>
 ```
 E.g.
 ```
  server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-charge-shared-id 14015
 ```
 
-By default, the job is changed to the account, however you can charge these jobs to the user's personal account and allocate to shared account for reporting. (`PERSONAL`,`SHARED`)
+By default, the job is changed to the shared account. However you can charge these jobs to the user's personal account and allocate to shared account for reporting. (`PERSONAL`,`SHARED`)
 ```
  server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-shared-account-action "PERSONAL"
 ```
@@ -95,7 +94,7 @@ The font size of the watermark text.(`5`,`8`,`9`,`10`,`11`,`12`,`13`,`14`)
 ```
 server-command set-printer-property laptop-alec fake_printer advanced-config.watermark.font-size "12"
 ```
-Denotes how dark the watermark text is.(`BLACK`,`DARK`,`MEDIUM`,`LIGHT`,`OUTLINE`)
+How dark the watermark text is.(`BLACK`,`DARK`,`MEDIUM`,`LIGHT`,`OUTLINE`)
 ```
 server-command set-printer-property laptop-alec fake_printer advanced-config.watermark.gray-level "BLACK"
 ```
@@ -105,7 +104,7 @@ server-command set-printer-property laptop-alec fake_printer advanced-config.wat
 ```
 __NOTE__: The following properties are only valid for `advanced-config.watermark.position "CUSTOM"` 
 
-Boolean indicating whether we want the horizotal(x-axis) position of the watermark from the left or the right of the page. Or whether we want the vertical(y-axis) position from the top or the bottom of the page. (Y/N)
+Boolean indicating whether we want the horizontal(x-axis) position of the watermark from the left or the right of the page. Or whether we want the vertical(y-axis) position from the top or the bottom of the page. (Y/N)
 
 __Y__ = Bottom(y position)/Left(x position)
 __N__ = Top(y position)/Right(x position)
@@ -116,7 +115,6 @@ Integer value indication how far from the x/y position to place the watermark(in
 ```
 server-command set-printer-property laptop-alec fake_printer advanced-config.watermark.position-direction-<x<or>y> "1000"
 ```
-* `advanced-config.queue-confidentiality-mode`
 ### Print Archiving
 Boolean indicating whether or not print archiving is enabled on the printer.(Y/N)
 __NOTE__:  Check the global advanced config key `archiving.enabled` first.
@@ -154,9 +152,13 @@ The time the error occured
 ```
 server-command get-printer-property laptop-alec fake_printer advanced-config.script.error-desc
 ```
-
+### Hide Document Names on Windows Printers
+Change document names to [HIDDEN].(Y/N)
+```
+server-command set-printer-property laptop-alec fake_printer advanced-config.queue-confidentiality-mode "Y"
+```
 ### Failure mode
-Actions if the print if the printer is in error state. i.e connection problems(`PRINT_NEW_WITH_REPLAY`, `PRINT_NEW_NO_REPLAY` or `HOLD`)
+Actions after the printer returns from an error state. i.e connection problems(`PRINT_NEW_WITH_REPLAY`, `PRINT_NEW_NO_REPLAY` or `HOLD`)
 ```
 server-command set-printer-property laptop-alec fake_printer advanced-config.fail.action "PRINT_NEW_WITH_REPLAY"
 ```
@@ -181,7 +183,7 @@ E.g.
 ```
  server-command set-printer-property laptop-alec fake_printer advanced-config.fail.reconnect.shared-acct-id 14015
 ```
-By default, the job is changed to the account, however you can charge these jobs to the user's personal account and allocate to shared account for reporting. (`PERSONAL`,`SHARED`)
+By default, the job is changed to the shared account. However you can charge these jobs to the user's personal account and allocate to shared account for reporting. (`PERSONAL`,`SHARED`)
 ```
  server-command set-printer-property laptop-alec fake_printer advanced-config.fail.reconnect.charge-to "SHARED"
 ```
