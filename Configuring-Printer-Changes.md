@@ -43,11 +43,34 @@ E.g: Asset number, lease period, device status, date of acquisition, last mainte
 server-command set-printer-property laptop-alec fake_printer custom-field-<1-6> "Asset Number: XXXX-XXX-XXX-XX"
 ```
 ### Overriding user settings
-Boolean indicating whether or not to override user settings for charging to a specified account.(Y/N)
+Boolean indicating whether or not to override user settings for charging to a specified account.(TRUE/FALSE)
 ```
-server-command set-printer-property laptop-alec fake_printer advanced-config.override-user-level-settings "Y"
+server-command set-printer-property laptop-alec fake_printer user-level-settings TRUE
 ```
-Once enabled, you can opt to `not` show account popup and allocate the job to, either: 
+Once enabled, you can opt to `not` show account popup and allocate the job to, either:
+
+* __User's personal account__
+```
+server-command set-printer-property laptop-alec fake_printer override-user-level-settings-charge-to "[personal]"
+```
+* __A single shared account__
+```
+server-command set-printer-property laptop-alec fake_printer override-user-level-settings-charge-to "<Shared account name>"
+```
+E.g.
+```
+server-command set-printer-property laptop-alec fake_printer override-user-level-settings-charge-to "Physics"
+```
+__NOTE__: An exception will be thrown if the shared account cannot be found.
+
+By default, the job is changed to the shared account. However you can charge these jobs to the user's personal account and allocate to shared account for reporting. (`PERSONAL`,`SHARED`)
+```
+ server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-shared-account-action "PERSONAL"
+```
+<!-- Once enabled, you can opt to `not` show account popup and allocate the job to, either
+
+__IMPORTANT__: Setting one will override the other. 
+
 * The user's personal account (Y/N)
 ```
 server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-charge-personal "Y"
@@ -75,11 +98,7 @@ E.g.
 ```
  server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-charge-shared-id 14015
 ```
-
-By default, the job is changed to the shared account. However you can charge these jobs to the user's personal account and allocate to shared account for reporting. (`PERSONAL`,`SHARED`)
-```
- server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-shared-account-action "PERSONAL"
-```
+ -->
 
 ### Watermarking
 Boolean indicating whether or not watermarking is enabled. (Y/N)
@@ -153,7 +172,7 @@ The time the error occured
 server-command get-printer-property laptop-alec fake_printer advanced-config.script.error-desc
 ```
 ### Hide Document Names on Windows Printers
-Change document names to [HIDDEN].(Y/N)
+Change document names to [HIDDEN]. (Y/N)
 ```
 server-command set-printer-property laptop-alec fake_printer advanced-config.queue-confidentiality-mode "Y"
 ```
