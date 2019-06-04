@@ -48,15 +48,40 @@ Boolean indicating whether or not to override user settings for charging to a sp
 ```
 server-command set-printer-property laptop-alec fake_printer advanced-config.override-user-level-settings "Y"
 ```
-String indiciating which account to change jobs to
+Once enabled, you can opt to `not` show account popup and allocate the job to, either: 
+* The user's personal account (Y/N)
 ```
-server-command set-printer-property laptop-alec fake_printer advanced-config.override-user-level-settings "Y"
+server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-charge-personal "Y"
 ```
-* `advanced-config.override-user-level-settings-charge-to`
-* `advanced-config.override-no-popup-charge-personal`
-* `advanced-config.override-no-popup-charge-shared`
-* `advanced-config.override-no-popup-charge-shared-id`
-* `advanced-config.override-no-popup-shared-account-action`
+* A single shared account
+```
+server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-charge-shared "Y"
+```
+If this option is selected, you can specify, which shared account to charge to.
+
+__NOTE__: You will need to get the shared account id
+```
+server-command get-shared-account-property <Shared account name> account-id
+```
+E.g.
+```
+server-command get-shared-account-property Admin account-id
+```
+And enter 
+
+```
+ server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-charge-shared-id <account number>
+```
+E.g.
+```
+ server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-charge-shared-id 14015
+```
+
+By default, the job is changed to the account, however you can charge these jobs to the user's personal account and allocate to shared account for reporting. (`PERSONAL`,`SHARED`)
+```
+ server-command set-printer-property laptop-alec fake_printer advanced-config.override-no-popup-shared-account-action "PERSONAL"
+```
+
 ### Watermarking
 Boolean indicating whether or not watermarking is enabled. (Y/N)
 ```
@@ -80,10 +105,10 @@ server-command set-printer-property laptop-alec fake_printer advanced-config.wat
 ```
 __NOTE__: The following properties are only valid for `advanced-config.watermark.position "CUSTOM"` 
 
-Boolean indicating whether we want the horizotal(x) position of the watermark from the left or the right of the page. Or whether we want the vertical position(y) from the top or the bottom of the page. (Y/N)
+Boolean indicating whether we want the horizotal(x-axis) position of the watermark from the left or the right of the page. Or whether we want the vertical(y-axis) position from the top or the bottom of the page. (Y/N)
 
-Y = Bottom(y position)/Left(x position)
-N = Top(y position)/Right(x position)
+__Y__ = Bottom(y position)/Left(x position)
+__N__ = Top(y position)/Right(x position)
 ```
 server-command set-printer-property laptop-alec fake_printer advanced-config.watermark.position-overrride-<x<or>y> "Y"
 ```
@@ -92,7 +117,12 @@ Integer value indication how far from the x/y position to place the watermark(in
 server-command set-printer-property laptop-alec fake_printer advanced-config.watermark.position-direction-<x<or>y> "1000"
 ```
 * `advanced-config.queue-confidentiality-mode`
-* `advanced-config.archiving.enabled` (but check the global advanced config key `archiving.enabled` first)
+### Print Archiving
+Boolean indicating whether or not print archiving is enabled on the printer.(Y/N)
+__NOTE__:  Check the global advanced config key `archiving.enabled` first.
+```
+server-command set-printer-property laptop-alec fake_printer advanced-config.archiving.enabled "Y"
+```
 ### Print Scripting
 Boolean denoting if print scripting is enabled.(Y/N)
 ```
@@ -125,7 +155,7 @@ E.g.
 server-command get-shared-account-property Admin account-id
 ```
 And enter 
-server-command set-printer-property laptop-alec fake_printer advanced-config.fail.reconnect.charge-to "PRINT_NEW_WITH_REPLAY"
+
 ```
  server-command set-printer-property laptop-alec fake_printer advanced-config.fail.reconnect.shared-acct-id <account number>
 ```
@@ -142,23 +172,58 @@ Furthermore, after reconnection, the job(by default) logs the job as `The user r
   server-command set-printer-property laptop-alec fake_printer advanced-config.fail.virtual-queue.override "Y"
  ```
 ### Hardware checking
-
-* `advanced-config.hw-check.enabled`
-* `advanced-config.hw-check.adjust-mode`
-* `advanced-config.hw-check.auto-adjust.only-if-less`
+Boolean indicating whether or not hardware checking is enabled.(Y/N)
+ ```
+  server-command set-printer-property laptop-alec fake_printer advanced-config.hw-check.enabled "Y"
+ ```
+Text values indicating whether or not to apply differences in cost.(`DONT_ADJUST`, `ADJUST`)
+ ```
+  server-command set-printer-property laptop-alec fake_printer advanced-config.hw-check.adjust-mode "ADJUST"
+ ```
+ By default, ` Only apply cost adjustments that reduce the job cost (e.g. jobs canceled at the device)` is enabled. To override this:
+  ```
+  server-command set-printer-property laptop-alec fake_printer advanced-config.hw-check.auto-adjust.only-if-less "N"
+ ```
 * `advanced-config.hw-check.received`
-### Email printing
-* `advanced-config.email-printing.email`
-* `advanced-config.email-printing.guest-email`
+### Email to Print
+If Email to Print is enabled you can set the printer email address and the anonymous printing email address
+  ```
+  server-command set-printer-property laptop-alec fake_printer advanced-config.email-printing.email "example@email.com"
+ ```
+   ```
+  server-command set-printer-property laptop-alec fake_printer advanced-config.email-printing.guest-email "example@email.com"
+ ```
 
 ### Cost adjustments
-* `advanced-config.charge-rates`
-* `advanced-config.charge-rates.user-must-select`
-
+String that applies printer cost adjustments. Check [here](https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topics/printer-charge-rates.html) for how to define cost adjustments.
+ ```
+  server-command set-printer-property laptop-alec fake_printer advanced-config.charge-rates "Full:100%, ColorPaper:0.20pp, Binding:2.00pc, Postage:4.00pj"
+ ```
+ Boolean indicating whether or not the user is required to select a cost adjustment. (Y/N)
+```
+  server-command set-printer-property laptop-alec fake_printer advanced-config.charge-rates.user-must-select "Y"
+ ```
 * `advanced-config.stats.rolling-day.pages` (Note: Do not use this field with `set-printer-property`)
 ### Filter
-* `advanced-config.filter.docnames.active`. Note if this field is set to "Y" then define individual filter patterns by assigning values to config keys `advanced-config.filter.docnames.names.<n>`, where n is the value "0" for the first filter, "1" for the second and so on.
+Boolean indicating if documents should be filtered by their document name.
+```
+  server-command set-printer-property laptop-alec fake_printer advanced-config.filter.docnames.active "Y"
+ ```
+ Once enabled, you can specify blocking rules. 
+ 
+ __NOTE__: To define individual filter patterns by assigning values to config keys `advanced-config.filter.docnames.names.<n>`, where n is the value "0" for the first filter, "1" for the second and so on.
 
+ To use a Regex, enclose the pattern in forward slashes. For example: /.*\.pdf/
+
+```
+  server-command set-printer-property laptop-alec fake_printer advanced-config.filter.docnames.names.0 "/.*\.pdf/"
+ ```
 ### Miscellaneous
-* `advanced-config.alternate-id`
-* `advanced-config.unauthenticated`
+String representing the printer alias:
+```
+ server-command set-printer-property laptop-alec fake_printer advanced-config.alternate-id "Library Printer"
+```
+Boolean indicating whether or not the printer is unauthenticated.(Y/N)
+```
+ server-command set-printer-property laptop-alec fake_printer advanced-config.unauthenticated "Y"
+```
