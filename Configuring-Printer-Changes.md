@@ -65,7 +65,7 @@ server-command get-shared-account-property <Shared account name> account-id
 ```
 E.g.
 ```
-server-command get-shared-account-property Admin account-id
+server-command get-shared-account-property Physics account-id
 ```
 And enter 
 
@@ -132,10 +132,28 @@ A string stating the reason why print scripting is disabled.
 ```
 server-command set-printer-property laptop-alec fake_printer advanced-config.script.disabled-reason "Insert reason here"
 ```
-* `advanced-config.script.error-count`
-* `advanced-config.script.error-desc`
-* `advanced-config.script.error-time`
-* `advanced-config.script.body`
+You can also set the body of the print script
+
+There are a number of __READ ONLY__ properties that are useful for error handling i.e:
+```
+server-command set-printer-property laptop-alec fake_printer advanced-config.script.body "function printScriptHook() {...}"
+```
+__HINT__: You can pipe the input of the file into this command
+```
+server-command set-printer-property laptop-alec fake_printer advanced-config.script.body $(<print-script.js)
+```
+The number of times the error occured
+```
+server-command get-printer-property laptop-alec fake_printer advanced-config.script.error-count
+```
+The error description
+```
+server-command get-printer-property laptop-alec fake_printer advanced-config.script.error-time
+```
+The time the error occured
+```
+server-command get-printer-property laptop-alec fake_printer advanced-config.script.error-desc
+```
 
 ### Failure mode
 Actions if the print if the printer is in error state. i.e connection problems(`PRINT_NEW_WITH_REPLAY`, `PRINT_NEW_NO_REPLAY` or `HOLD`)
@@ -152,21 +170,29 @@ server-command get-shared-account-property <Shared account name> account-id
 ```
 E.g.
 ```
-server-command get-shared-account-property Admin account-id
+server-command get-shared-account-property Physics account-id
 ```
 And enter 
 
 ```
- server-command set-printer-property laptop-alec fake_printer advanced-config.fail.reconnect.shared-acct-id <account number>
+ server-command set-printer-property laptop-alec fake_printer advanced-config.fail.reconnect.shared-acct-id <account id>
 ```
 E.g.
 ```
  server-command set-printer-property laptop-alec fake_printer advanced-config.fail.reconnect.shared-acct-id 14015
 ```
+By default, the job is changed to the account, however you can charge these jobs to the user's personal account and allocate to shared account for reporting. (`PERSONAL`,`SHARED`)
+```
+ server-command set-printer-property laptop-alec fake_printer advanced-config.fail.reconnect.charge-to "SHARED"
+```
 Furthermore, after reconnection, the job(by default) logs the job as `The user reported by the print queue`. You can override this value by specifying a particular user.
 ```
  server-command set-printer-property laptop-alec fake_printer advanced-config.fail.reconnect.log-user-name "ryanr"
  ```
+ To set back to `The user reported by the print queue`, you can use
+ ```
+ server-command set-printer-property laptop-alec fake_printer advanced-config.fail.reconnect.log-user-mode "USER_FROM_PRINT_QUEUE"
+ ``` 
  __NOTE__: If your printer is a [Virtual Queue](https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topics/find-me-printing.html), you need to override the recommended failure mode to use the above options. (Y/N)
  ```
   server-command set-printer-property laptop-alec fake_printer advanced-config.fail.virtual-queue.override "Y"
@@ -184,7 +210,10 @@ Text values indicating whether or not to apply differences in cost.(`DONT_ADJUST
   ```
   server-command set-printer-property laptop-alec fake_printer advanced-config.hw-check.auto-adjust.only-if-less "N"
  ```
-* `advanced-config.hw-check.received`
+There is a __READ ONLY__ value you can use  check if the hardware check has comppleted
+  ```
+  server-command get-printer-property laptop-alec fake_printer advanced-config.hw-check.received
+ ```
 ### Email to Print
 If Email to Print is enabled you can set the printer email address and the anonymous printing email address
   ```
@@ -203,7 +232,6 @@ String that applies printer cost adjustments. Check [here](https://www.papercut.
 ```
   server-command set-printer-property laptop-alec fake_printer advanced-config.charge-rates.user-must-select "Y"
  ```
-* `advanced-config.stats.rolling-day.pages` (Note: Do not use this field with `set-printer-property`)
 ### Filter
 Boolean indicating if documents should be filtered by their document name.
 ```
