@@ -149,7 +149,7 @@ A string stating the reason why print scripting is disabled.
 ```
 server-command set-printer-property laptop-alec fake_printer advanced-config.script.disabled-reason "Insert reason here"
 ```
-You can also set the body of the print script
+You can also set the body of the print script.
 
 There are a number of __READ ONLY__ properties that are useful for error handling i.e:
 ```
@@ -159,15 +159,15 @@ __HINT__: You can pipe the input of the file into this command
 ```
 server-command set-printer-property laptop-alec fake_printer advanced-config.script.body $(<print-script.js)
 ```
-The number of times the error occured
+The number of times the error occured.
 ```
 server-command get-printer-property laptop-alec fake_printer advanced-config.script.error-count
 ```
-The error description
+The error description.
 ```
 server-command get-printer-property laptop-alec fake_printer advanced-config.script.error-time
 ```
-The time the error occured
+The time the error occured.
 ```
 server-command get-printer-property laptop-alec fake_printer advanced-config.script.error-desc
 ```
