@@ -152,6 +152,6 @@ https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topic
 ## Applying the cost model on the printer
 As of PaperCut NG/MF 19.1, You can apply cost models via the server-command and web services API:
 ```
-server-command set-printer-property l-ryanr.papercutsoftware.com toshiba2505 cost-model simplex
+server-command set-printer-property l-ryanr.papercutsoftware.com toshiba2505 cost-model simple
 ```
 Otherwise, you will have to set these changes through the Admin UI.
