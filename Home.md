@@ -7,6 +7,7 @@ In particular
 
 * [[Asynchronous Jobs and Task Status]]
 * [[Using Advanced Printer Properties]]
+* [[AdHoc Reporting API]] call
 
 If you are starting out with the web services API you will find the Kowledge Base
 [introduction](https://www.papercut.com/kb/Main/TopTipsForUsingThePublicWebServicesAPI),
