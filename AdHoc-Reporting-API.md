@@ -239,7 +239,7 @@ data = {
     "allocated-account-type": "PERSONAL",
     "server-name": "l-ryanr.papercutsoftware.com",
     "printer-name": "PDFWriter",
-    "produced-output": True
+    "printed": "PRINTED
 }
 
 proxy.api.generateAdHocReport(auth,
@@ -437,8 +437,7 @@ data = {
     "allocated-account-type": "PERSONAL",
     "server-name": "l-ryanr.papercutsoftware.com",
     "printer-name": "PDFWriter",
-    "printed": "ANY",
-    "produced-output": True
+    "printed": "PRINTED",
 }
 
 proxy.api.generateAdHocReport(auth,
