@@ -131,7 +131,7 @@ This report supports:
 |group-name|Report all activities from this group.|
 |account-name|Report all activities from this account.|
 |department-list|Report all activities from this department.|
-|office-list|Report all activities from this office #TODO Confirm of comma separated list of offices is supported|
+|office-list|Report all activities from this office|
 |printer-group|Report all activities from this printer group.|
 
 ```python
@@ -225,8 +225,7 @@ Breakdown of each users print, copy, fax and scan contributions
 |job-type|Filters the report to show all instances of the Job type. I.e PRINT or COPY|
 |server-name|Show all printing activities from this server.|
 |printer-name|Show all printing activities from this printer.|
-|printed| #TODO FIX ME|
-|produced-output|Whether or not the job produced a physical output|
+|printed| Whether or not the job produced a physical output. For example: PRINTED(produced paper) or NOT_PRINTED(Didn't produce paper)|
 
 ```python
 data = {
