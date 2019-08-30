@@ -9,7 +9,7 @@ not validate the values you provide when setting properties. It is
 your responsibility to check they are correct.
 Here is the list available printer properties
 
-Here is a full list of available __`printer`__ properties(Available properties for devices [here](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-And-Applying-Changes-To-Devices)).
+Here is a full list of available __`printer`__ properties(Available properties for devices [here](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-And-Applying-Device-Changes)).
 
 ### Disabled
 Boolean indicating whether or not the printer is enabled(True/False)
