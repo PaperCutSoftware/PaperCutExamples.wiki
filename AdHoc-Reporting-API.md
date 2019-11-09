@@ -2,9 +2,9 @@
 
 ## Introduction
 
-PaperCut MF/NG provides admins the ability to monitor and track printing
+PaperCut MF/NG provides administrators with the ability to monitor and track printing
 metrics and organisational goals through it’s reporting feature.
-Administrators also have the option to specify certain parameters around
+Administrators also have the option to specify parameters about
 the data they wish to see in the report. Most users will either run
 reports from the admin web interface or use scheduled reports.
 
@@ -19,20 +19,19 @@ KB page.
 Notes:
 
 -  This ad hoc report generation feature does not work with
-    server-command utility because of the complexity of using json on
+    server-command utility because it is difficult to work with json on
     the command line.
 -  Running report queries on a production application server may put
     noticeable load on the server. You should use this API call with
     care.
 -  Report automation will probably be most useful when an output file
-    format of CSV is specified so that data can be processed and
-    imported into other systems. However a file type of PDF can be used
+    format of CSV is used. Data can then be processed and
+    imported into other systems. However the file type PDF can be used
     to create reports for attaching to emails or direct publication.
     HTML format reports are **not** supported.
--   Note that for the executive summary report PDF is the only format that
-    is supported.
--   The report can only be written to the PaperCut MF/NG server file system.
-    After the report is created another step (e.g. fpt file transfer) is needed
+-   Note The executive summary report only supports PDF output.
+-   The report output can only be written to the PaperCut MF/NG server file system.
+    After the report is created another step (e.g. ftp file transfer) is needed
     to transfert the report to another system.
 
 ### Example
@@ -60,15 +59,14 @@ proxy = xmlrpc.client.ServerProxy(host, verbose=False,
 context = create_default_context(Purpose.CLIENT_AUTH))
 
 report_name = "user_list"
+report_title = "Test Report"
 
 # report parameters
-
 example_user = "aStudent"
 example_group = "GroupA"
 min_balance = 0.0
 restriction_status = "YES"
 save_location = "c:\\tmp" # Windows path on PaperCut MF/NG app
-server
 
 # Report parameters formatted into JSON
 data = json.dumps( {
@@ -82,13 +80,13 @@ try:
                             report_name,
                             data,
                             "CSV",
-                            "Test_report",
-                            Save_location
+                            report_title,
+                            save_location
                             )
 
   print("saved report in location {} with prefix {}".format(
                                   save_location,
-                                  "test_report")
+                                  report_title)
       )
 except Exception as err:
   print("report API call failed {}".format(err))
@@ -102,12 +100,12 @@ achieve the desired results.
 
 The report can only be saved to a location on the PaperCut MF/NG
 application server. In the above example the final report will have a
-name similar to `c:\\tmp\\test_report_user_list_01-Aug-18-44.csv`.
+name similar to `c:\tmp\Test_Report_user_list_10-Nov-09-50.csv`.
 
 ## Other reports examples
 
 Short examples of other reports now follow. Only the json payload and
-the API call are shown. Please see the 1st example above for other
+the API call are shown. Please see the complete example above for other
 details. The call to json.dumps() has also been moved into the main API
 call as an alternative approach (use whatever convention suites).
 
@@ -123,6 +121,8 @@ This report supports:
 - Top 10 users, printers and printer groups
 - Environment impact for the whole organization
 - Filtering information by group, department or office
+
+Note: Only PDF output is supported
 
 |Parameter|Definition|
 |--- |--- |
