@@ -30,7 +30,7 @@ your responsibility to check they are correct and consistent.
 
 Things that can be managed via the get/set printer properties interface include.
 
-1. [[Using Cost Models Cost models]] for printers
+1. [[Using Cost Models]] for printers
 2. Printer Scripting, Watermarking, Printer Custom fields, user settings override, and many other printer settings. See [[Configuring Printer Changes]]
 3. Device Authentication set up
 
