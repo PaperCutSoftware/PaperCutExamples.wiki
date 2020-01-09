@@ -1,23 +1,42 @@
+## Overview and introduction
+
 `server-command` and the web services API allow you set and get
-properties for [printers](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes) and [devices](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-And-Applying-Device-Changes).
+properties for printers and devices.
 
+For example
+
+```sh
+server-command get-printer-property print-server printer001 disabled
 ```
-server-command [get<or>set]-printer-property <print server> <printer name> [<value>]
+
+```sh
+server-command set-printer-property print-server printer001 disabled true
 ```
-E.g:
+
+and for devices (PaperCut MF only)
+
+```sh
+server-command get-printer-property device mfd-library advanced-config.ext-device.auth.pin-required-for-card
 ```
-server-command get-printer-property laptop-alec fake_printer disabled
+
+```sh
+server-command set-printer-property device mfd-library disabled advanced-config.ext-device.auth.pin-required-for-card true
 ```
-```
-server-command set-printer-property laptop-alec fake_printer disabled true
-```
+
 __IMPORTANT__:
-The web services API (or server-commnand) will
+The web services API (or server-command) will
 not validate the values you provide when setting properties. It is
-your responsibility to check they are correct.
+your responsibility to check they are correct and consistent.
 
+Things that can be managed via the get/set printer properties interface include.
 
-Alernatively, as of PaperCut NG/MF 19.1, you can assign and retieve multiple printer/device properties at a time(through the web services API __only__).
+1. [[Using Cost Models Cost models]] for printers
+2. Printer Scripting, Watermarking, Printer Custom fields, user settings override, and many other printer settings. See [[Configuring Printer Changes]]
+3. Device Authentication set up
+
+## Setting more than one property in a single API call.
+
+As of PaperCut NG/MF 19.1, you can assign and retrieve multiple printer/device properties at a time (NOTE: through the web services API __only__).
 
 Here is a python example:
 ```python
@@ -69,7 +88,3 @@ except xmlrpc.client.ProtocolError as error:
 
 print(result)
 ```
-
-
-<!--Is is also useful when setting the advanced-config.ext-device.assoc-printers attribute -->
-
