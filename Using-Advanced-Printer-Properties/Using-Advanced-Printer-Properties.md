@@ -32,7 +32,7 @@ Things that can be managed via the get/set printer properties interface include.
 
 1. [[Using Cost Models]] for printers
 2. Printer Scripting, Watermarking, Printer Custom fields, user settings override, and many other printer settings. See [[Configuring Printer Changes]]
-3. Device Authentication set up
+3. Device Authentication set up. See [[Configuring And Applying Device Changes]]
 
 ## Setting more than one property in a single API call.
 
@@ -61,17 +61,7 @@ properties = [["advanced-config.watermark.enabled","Y"],
 ["advanced-config.watermark.position-direction-x", "Y"],
 ["advanced-config.watermark.position-direction-y", "Y"]]
 
-# properties = ["advanced-config.watermark.enabled",
-# "advanced-config.watermark.text",
-# "advanced-config.watermark.font-size",
-# "advanced-config.watermark.gray-level",
-# "advanced-config.watermark.position",
-# "advanced-config.watermark.position-overrride-x",
-# "advanced-config.watermark.position-overrride-y",
-# "advanced-config.watermark.position-direction-x",
-# "advanced-config.watermark.position-direction-y"]
-
-server = "l-ryanr.papercutsoftware.com"
+server = "prt-serv.papercutsoftware.com"
 printer = "toshiba2505"
 
 try:
