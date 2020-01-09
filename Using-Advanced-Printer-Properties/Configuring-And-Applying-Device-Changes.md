@@ -130,7 +130,7 @@ advanced-config.ext-device.self-association-allowed-card-regex
 
 Determine if card swipe logout is allowed. (Y/N)
 
-```
+```sh
 advanced-config.ext-device.swipe-logout-allowed
 ```
 
@@ -138,13 +138,13 @@ advanced-config.ext-device.swipe-logout-allowed
 
 Indicates if all users should be released on login (if in secure mode and they have the credit).
 
-```
+```sh
 advanced-config.ext-device.release-all-on-login
 ```
 
 Specifies the mode for releasing jobs to the device when its in error (ALLOW/DISALLOW)
 
-```
+```sh
 advanced-config.ext-device.allow-release-on-error
 ```
 
