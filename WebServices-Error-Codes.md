@@ -1,12 +1,12 @@
 ## Web Services API Error codes
 
-XML-RPC calls can return either application data, or an XML error payload. The error payload has two fields -- an error code and an error string (message). See the XML-RPC specification for more details
+XML-RPC calls can return either application data, or an XML error payload. The error payload has two fields -- an error code and an error string (message). See the XML-RPC [specification](http://xmlrpc.scripting.com/spec.html)for more details
 
 In PaperCut MF 19.2 and above web service API calls return distinct error codes if something goes wrong. This provides a simple way to handle errors in your script or program (instead of parsing error strings).
 
 (Note: in PaperCut MF 19.1 and below you will need to use the legacy approach and inspect the error strings)
 
-You can check the PaperCut MF application server version using the system health API (Base System Health).
+You can check the PaperCut MF application server version using the system health API ([Base System Health Check](https://www.papercut.com/support/resources/manuals/ng-mf/common/topics/tools-monitor-system-health-api-reference-system-info.html#Base)).
 
 The current  error codes are:
 
