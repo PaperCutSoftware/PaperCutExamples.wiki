@@ -6,7 +6,7 @@ In PaperCut MF 19.2 and above web service API calls return distinct error codes 
 
 (Note: in PaperCut MF 19.1 and below you will need to use the legacy approach and inspect the error strings)
 
-You can check the PaperCut MF application server version using the system health API ([Base System Health Check](https://www.papercut.com/support/resources/manuals/ng-mf/common/topics/tools-monitor-system-health-api-reference-system-info.html#Base)).
+You can check the PaperCut MF application server version using the system health API ([Base System Health](https://www.papercut.com/support/resources/manuals/ng-mf/common/topics/tools-monitor-system-health-api-reference-system-info.html#Base)).
 
 The current  error codes are:
 
