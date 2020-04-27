@@ -110,7 +110,7 @@ server-command set-printer-property laptop-alec fake_printer advanced-config.wat
 ```
 The text displayed in the watermark.
 ```
-server-command set-printer-property laptop-alec fake_printer advanced-config.watermark.enabled "Text in watermark"
+server-command set-printer-property laptop-alec fake_printer advanced-config.watermark.text "Text in watermark"
 ```
 The font size of the watermark text.(`5`,`8`,`9`,`10`,`11`,`12`,`13`,`14`)
 ```
