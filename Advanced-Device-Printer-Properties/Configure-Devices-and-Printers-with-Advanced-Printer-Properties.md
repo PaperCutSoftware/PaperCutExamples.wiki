@@ -1,3 +1,5 @@
+# Using Device and Printer Properties for Advanced Configuration automation
+
 ## Overview and introduction
 
 `server-command` and the web services API allow you set and get
@@ -23,6 +25,8 @@ server-command get-printer-property device mfd-library advanced-config.ext-devic
 server-command set-printer-property device mfd-library disabled advanced-config.ext-device.auth.pin-required-for-card true
 ```
 
+There are large number of properties that can be set to configure most (but not all) device and printer options.
+
 __IMPORTANT__:
 The web services API (or server-command) will
 not validate the values you provide when setting properties. It is
@@ -30,9 +34,9 @@ your responsibility to check they are correct and consistent.
 
 Things that can be managed via the get/set printer properties interface include.
 
-1. [[Using Cost Models]] for printers
+1. [[Using Cost Models]] for printers and devices
 2. Printer Scripting, Watermarking, Printer Custom fields, user settings override, and many other printer settings. See [[Configuring Printer Changes]]
-3. Device setup, including authentication and release settings. See [[Configuring And Applying Device Changes]]
+3. Device setup, including authentication and release settings. See [[Configure Device Settings]]
 
 ## Setting more than one property in a single API call.
 
