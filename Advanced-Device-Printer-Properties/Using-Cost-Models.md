@@ -1,3 +1,5 @@
+# Using Code Models
+
 PaperCut MF/NG allows a lot flexibility in setting various
 cost models for printers and copiers,
 see the tab `Printers` -> Select printer -> `Charging`.
@@ -11,9 +13,9 @@ So setting up printer charging is a two stage process
 1. Define the details of a cost model
 2. Select that cost model for use on the printer.
 
-### Cost models
+## Cost models
 
-PaperCut supports six diferent cost models, which have different names depending on where you are:
+PaperCut supports six different cost models, which have different names depending on where you are:
 
 | Name in Web Interface | Value returned by `get-printer-property cost-model`| name in advanced attribute |
 |--------------------|------|---------|
@@ -25,9 +27,9 @@ PaperCut supports six diferent cost models, which have different names depending
 |by paper area |   AREA | area |
 
 
-### Setting up the individual costs in each model
+## Setting up the individual costs in each model
 
-#### Simple
+### Simple
 
 This is easy -- use the server-command sub command `set-printer-cost-simple`. For example
 
@@ -35,7 +37,7 @@ This is easy -- use the server-command sub command `set-printer-cost-simple`. Fo
 server-command set-printer-cost-simple laptop-alec fake_printer 0.03
 ```
 
-#### Standard
+### Standard
 
 See
 https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topics/printer-diff-charging.html#printer-charging-type-standard
@@ -69,8 +71,7 @@ set to "`Y`". It can be set to "`N`" to disable the costs for the corresponding 
 Note that the `default` paper size must also have an enabled attribute set
 (See the example for `default` above)
 
-
-#### Paper size category
+### Paper size category
 
 See https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topics/printer-diff-charging.html#printer-charging-category
 
@@ -100,7 +101,7 @@ Alternatively this can be configured as a percentage
 * `advanced-config.cost.psc.verylarge.type`	"PERCENT_EXTRA"
 * `advanced-config.cost.psc.verylarge.value`	"20.0"
 
-#### Paper Sizes
+### Paper Sizes
 
 See https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topics/printer-diff-charging.html#printer-charging-paper-size
 
@@ -120,7 +121,7 @@ to the default. For example
 * `advanced-config.cost.psi.grayscale.a4`  "0.02"
 * `advanced-config.cost.psi.color.a4`  "0.01"
 
-#### Paper Length
+### Paper Length
 
 See https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topics/printer-diff-charging.html#printer-charging-paper-length
 
@@ -134,7 +135,7 @@ https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topic
 * `advanced-config.cost.length.grayscale.type`   "LESS_PER_PAGE"  or "PERCENT_LESS"
 * `advanced-config.cost.length.grayscale.value`   "7.5"
 
-#### Paper Area
+### Paper Area
 
 See https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topics/printer-diff-charging.html#printer-charging-paper-area
 

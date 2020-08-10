@@ -1,3 +1,5 @@
+#Configuring Printer Changes
+
 Set and get printer properties as follows:
 
 ```
