@@ -1,3 +1,5 @@
+# Configure Device Settings
+
 The get/set printer properties feature can also be used to manage the
 properties associated with multi function devices in PaperCut MF.
 
@@ -16,17 +18,14 @@ __IMPORTANT__:
 
 __IMPORTANT__:
 
-### Applying Device Settings
+## Applying Device Settings
 
-Currently, the set operation only updates the database of the configuration changes. Therefore the device isn't aware of the changes until the `apply` button is triggered in the Admin UI or the Application server is restarted.
+Currently, the set operation only updates the PaperCut MF database with the configuration changes.
+Therefore the device isn't aware of the changes until the device session is restarted.
 
-As of PaperCut MF/NG 19.1, there is a `server-command` applies these changes on the device:
+This can be done with `applyDeviceSettings()` API call (or `server-command apply-device-settings <device-name>`).
 
-```
-server-command apply-device-settings <device name>
-```
-
-### Configuring miscellaneous advanced attributes
+## Configuring miscellaneous advanced attributes
 
 ```sh
 server-command set-printer-property device <device-name> advanced-config.<key-name> <value>
@@ -46,7 +45,7 @@ set-printer-groups device <device-name> <group_names>
 
 The attributes can be grouped under the following headings:
 
-### Authentication
+## Authentication
 
 Boolean indicating if username/password authentication is enabled. (Y/N)
 
@@ -134,9 +133,9 @@ Determine if card swipe logout is allowed. (Y/N)
 advanced-config.ext-device.swipe-logout-allowed
 ```
 
-### Additional release options
+## Additional release options
 
-Indicates if all users should be released on login (if in secure mode and they have the credit).
+Indicates if all jobs should be released on login (if in secure mode and the user has enough credit).
 
 ```sh
 advanced-config.ext-device.release-all-on-login
@@ -154,7 +153,7 @@ Specifies the list of SNMP errors treated as release error when release on error
 advanced-config.ext-device.block-release-on-error.snmp-error-list
 ```
 
-### Other
+## Other
 
 Self-associate a card with the secondary ID field,
 as described [here](https://www.papercut.com/kb/Main/SelfAssociateSecondaryIDField)
@@ -190,7 +189,7 @@ advanced-config.ext-device.offline-unlock-code
 You should also review the following global setting:
 [ext-device.allow-new-pin-for-id-num](https://www.papercut.com/kb/Main/CardLessAuthentication)
 
-### Integrated Scanning
+## Integrated Scanning
 
 Indicates whether integrated scanning feature is enabled for the device (Y/N)
 
@@ -199,3 +198,89 @@ Indicates whether integrated scanning feature is enabled for the device (Y/N)
 ```
 advanced-config.ext-device.integrated-scanning.enabled
 ```
+
+## Configuration of Secure Print Release with Find-Me printing
+
+### Introduction
+
+Note: Requires PaperCut MF 20.0.3 or above and the example code requires
+Python 3.6 or above
+
+*Please note this is advanced use of the PaperCut MF web services API
+and you should be an experienced administrator or consultant comfortable
+with the setup of Secure Print Release with Find-Me in PaperCut MF*.
+
+For customers who are using PaperCut MF the Secure Print Release with
+Find-Me printing is one of the most common workflows.
+
+To summarise the user experience, a user will:
+
+1. Print to a virtual print queue from their workstation
+2. Authenticate at a convenient multi function device
+3. Select print jobs on the device screen
+4. Release print jobs
+
+This provides
+
+1. Secure printing. Prints do not appear until the user is at the
+    device and ready to collect them
+2. Follow-me Printing. Prints can be released from any convenient
+    device.
+
+More information at [Configure Secure Print Release with Find-Me
+printing](https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topics/device-mf-copier-integration-release-find-me.html)
+
+Configuring Secure Print Release with Find-Me Printing takes
+approximately eight different steps in the PaperCut MF administration
+interface. This is OK on many sites as it's generally a once off
+activity for each device. However, when you have hundreds of
+printers and dozens of virtual queues it can be a long and arduous task.
+The information below will help you to automate this process via the
+PaperCut MF public web services API.
+
+You can perform these commands using the server-command utility. However
+we will be using the API because it's a lot faster, and we can run the
+configuration from our primary configuration node, rather than on the
+PaperCut MF application server.
+
+### Process Overview
+
+#### Print Queue setup:
+
+| Step | Printer Attribute to be modified                                                                |
+|------|-------------------------------------------------------------------------------------------------|
+| Setup and test all physical print queue that print to MFD     | N/A                                    |
+| Create a print queue for virtual use    | N/A                                                          |
+| Configure the virtual queue    |  set "virtual" to "True                                               |
+| Add all the MFD printer queues to the virtual queue | Set "advanced-config.redirect.compatible-queues" to list of printer IDs of all MFD print queues |
+| Select user release mode | set "advanced-config.release-station" to "STANDARD"                         |
+
+#### Device Setup:
+
+| Step | Printer Attribute to be modified |
+|------|----------------------------------|
+| Enable print release | Make sure the attribute "device-functions" contains the string "RELEASE_STATION" |
+| Associate  the virtual print queue | Set the attribute "advanced-config.ext-device.assoc-printers" to ID (not the name) of the virtual print Q< |
+| Enable where released jobs will be redirected (to the device specific print queue(s))| Set advanced-config.ext-device.releases-on to the list of printer IDs associated with this device (usually one, unless there are different queues on printer server with different OS' |
+| If multiple device queues are configured (for multiple print server OS support) then enable multiple queue supportFor more information see <a href="https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topics/device-mf-copier-integration-release-multiple-operating-systems.html"><em>https://www.papercut.com/support/resources/manuals/ng-mf/applicationserver/topics/device-mf-copier-integration-release-multiple-operating-systems.html | Set "advanced-config.ext-device.find-me-release-mode" to MULTIPLE_QUEUES if more than queue in step above |
+
+#### Print Queue Setup
+
+So in order to automate this process you will need to know
+
+1.  The identity of the nominated virtual print queue (e.g.
+    winpserver/FindMePrinting)
+2.  A list of devices and the print queues that are associated with
+    them. For example:
+```
+epson-wf-c20590,winpserver\\EPSON Universal Print Driver (WF-C20590)
+
+epson-wf-c869r,winpserver\\EPSON WF-C869R
+
+epson-wf-r8590,winpserver\\epson-wf-r8590 (WF-R8590 Series)
+```
+
+There is an example Python script that illustrates one potential
+approach using information formatted as above.
+
+[*https://github.com/PaperCutSoftware/PaperCutExamples/tree/master/PublicWebServicesAPI\_AND\_servercommandScripts/PrinterManagement/ConfigureSecureFindMePrinting*](https://github.com/PaperCutSoftware/PaperCutExamples/tree/master/PublicWebServicesAPI_AND_servercommandScripts/PrinterManagement/ConfigureSecureFindMePrinting)

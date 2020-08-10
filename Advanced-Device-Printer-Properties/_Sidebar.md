@@ -1,6 +1,41 @@
-* [[Using Advanced Printer Properties]]
-   * [[Using Cost Models]]
-   * [[Configuring-Printer-Changes]]
-   * [[Configuring-And-Applying-Device-Changes]]
-  
-* [[WebServices Error Codes]]
+
+   * [Using Device and Printer Properties for Advanced Configuration automation](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configure-Devices-and-Printers-with-Advanced-Printer-Properties#using-device-and-printer-properties-for-advanced-configuration-automation)
+      * [Overview and introduction](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configure-Devices-and-Printers-with-Advanced-Printer-Properties#overview-and-introduction)
+      * [Setting more than one property in a single API call.](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configure-Devices-and-Printers-with-Advanced-Printer-Properties#setting-more-than-one-property-in-a-single-api-call)
+
+         * [Cost models](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#cost-models)
+         * [Setting up the individual costs in each model](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#setting-up-the-individual-costs-in-each-model)
+            * [Simple](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#simple)
+            * [Standard](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#standard)
+            * [Paper size category](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#paper-size-category)
+            * [Paper Sizes](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#paper-sizes)
+            * [Paper Length](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#paper-length)
+            * [Paper Area](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#paper-area)
+      * [Applying the cost model on the printer](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#applying-the-cost-model-on-the-printer)
+
+      * [List available printer properties](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#list-available-printer-properties)
+         * [Disabled](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#disabled)
+         * [Job count(Read only)](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#job-countread-only)
+         * [Page count(Read only)](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#page-countread-only)
+         * [Printer ID(Read only, as of PaperCut MF/NG 18.3 and above)](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#printer-idread-only-as-of-papercut-mfng-183-and-above)
+         * [Custom fields](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#custom-fields)
+         * [Overriding user settings](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#overriding-user-settings)
+         * [Watermarking](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#watermarking)
+         * [Print Archiving](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#print-archiving)
+         * [Print Scripting](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#print-scripting)
+         * [Hide Document Names on Windows Printers](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#hide-document-names-on-windows-printers)
+         * [Failure mode](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#failure-mode)
+         * [Hardware checking](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#hardware-checking)
+         * [Email to Print](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#email-to-print)
+         * [Cost adjustments](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#cost-adjustments)
+         * [Filter](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#filter)
+         * [Miscellaneous](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configuring-Printer-Changes#miscellaneous)
+
+         * [Applying Device Settings](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configure-Device-Settings#applying-device-settings)
+         * [Configuring miscellaneous advanced attributes](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configure-Device-Settings#configuring-miscellaneous-advanced-attributes)
+         * [Authentication](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configure-Device-Settings#authentication)
+         * [Additional release options](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configure-Device-Settings#additional-release-options)
+         * [Other](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configure-Device-Settings#other)
+         * [Integrated Scanning](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configure-Device-Settings#integrated-scanning)
+
+Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
