@@ -155,6 +155,12 @@ advanced-config.ext-device.block-release-on-error.snmp-error-list
 
 ## Other
 
+Configure Account Confirmation on the device
+
+```
+advanced-config.ext-device.show-account-confirmation
+```
+
 Self-associate a card with the secondary ID field,
 as described [here](https://www.papercut.com/kb/Main/SelfAssociateSecondaryIDField)
 
