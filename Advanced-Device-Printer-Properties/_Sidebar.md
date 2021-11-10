@@ -3,7 +3,7 @@
       * [Overview and introduction](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configure-Devices-and-Printers-with-Advanced-Printer-Properties#overview-and-introduction)
       * [Setting more than one property in a single API call.](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Configure-Devices-and-Printers-with-Advanced-Printer-Properties#setting-more-than-one-property-in-a-single-api-call)
 
-   * [Using Code Models](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#using-code-models)
+   * [Using Cost Models](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#using-cost-models)
       * [Cost models](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#cost-models)
       * [Setting up the individual costs in each model](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#setting-up-the-individual-costs-in-each-model)
          * [Simple](https://github.com/PaperCutSoftware/PaperCutExamples/wiki/Using-Cost-Models#simple)
