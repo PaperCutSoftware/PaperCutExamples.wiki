@@ -13,7 +13,7 @@ So setting up printer charging is a two stage process
 1. Define the details of a cost model
 2. Select that cost model for use on the printer.
 
-### Cost models
+## Cost models
 
 PaperCut supports six different cost models, which have different names depending on where you are:
 
