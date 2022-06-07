@@ -1,4 +1,4 @@
-A PaperCut MF integration (e.g. a [custom sync and auth](https://github.com/PaperCutSoftware/CustomSynAndAuthentication) module) often needs installation on the application server and creating an installation script, or standalone installer, can save your support team a lot of time and frustration. This tip will help you write more a more robust installer.
+A PaperCut MF integration (e.g. a [custom sync and auth](https://github.com/PaperCutSoftware/CustomSynAndAuthentication) module) often needs installation on the application server and creating an installation script, or standalone installer, can save your support team a lot of time and frustration. This tip will help you write a more more robust installer.
 
 ## Windows
 
