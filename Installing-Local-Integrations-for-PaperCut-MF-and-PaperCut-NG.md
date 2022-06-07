@@ -16,7 +16,7 @@ copy-item .\my-connector  "$((Get-ItemProperty -Path 'HKLM:\HKEY_LOCAL_MACHINE\S
 
 ## Linux
 
-On the Linux PaperCut MF is installed into the home directory of the `papercut` user. (TOP TIP: When you create the account set the
+On GNU/Linux PaperCut MF is installed into the home directory of the `papercut` user. (TOP TIP: When you create the account set the
 new user's home directory to `/usr/local/papercut`, instead of `/home/papercut`)
 
 When making these types of changes you should generally be using the `papercut` account (e.g. `sudo -iu papercut`) so it the install
