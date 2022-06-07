@@ -1,8 +1,8 @@
-A PaperCut MF integration (e.g. a [custom sync and auth](https://github.com/PaperCutSoftware/CustomSynAndAuthentication) module) often needs installation on the application server and creating an installation script, or standalone installer, can save your support team a lot of time and frustration. This tip will help you write a more more robust installer.
+A PaperCut MF integration (e.g. a [custom sync and auth](https://github.com/PaperCutSoftware/CustomSynAndAuthentication) module) often needs installation on the application server and creating an installation script, or standalone installer, can save your support team a lot of time and frustration. This tip will help you write a more robust installer, by correctly locating where on the file system PaperCut MF is installed.
 
 ## Windows
 
-During installation, the location of  PaperCut MF's installation directory is often needed.  The usual default is `C:\Program Files\PaperCut MF`, but it's not guaranteed. Luckily PaperCut MF writes the final location in the Windows registry under the key `HKLM:\HKEY_LOCAL_MACHINE\SOFTWARE\PaperCut MF`. Here is an example PowerShell snippet that allows you to recover the InstallPath value.
+The usual default is `C:\Program Files\PaperCut MF`, but it's not guaranteed. Luckily PaperCut MF writes the final location in the Windows registry under the key `HKLM:\HKEY_LOCAL_MACHINE\SOFTWARE\PaperCut MF`. Here is an example PowerShell snippet that allows you to recover the InstallPath value.
 
 ```pwsh
 (Get-ItemProperty -Path "HKLM:\HKEY_LOCAL_MACHINE\SOFTWARE\PaperCut MF").InstallPath
