@@ -2,7 +2,7 @@ A PaperCut MF integration (e.g. a [custom sync and auth](https://github.com/Pape
 
 Knowing the correct installation directory allows you to:
 
-* configure your integration with the location of the PaperCut MF installation for use later,
+* configure your integration with the location of the PaperCut MF installation for later use,
 
 * run the PaperCut MF `server-command` utility to configure internal PaperCut MF settings needed by your integration, or
 
