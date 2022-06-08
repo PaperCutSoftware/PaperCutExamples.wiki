@@ -35,9 +35,7 @@ On GNU/Linux PaperCut MF is installed into the home directory of the `papercut` 
 
 TOP TIP: When you create the `papercut` account (before installing PaperCut MF) set the new user's home directory to `/usr/local/papercut`, instead of `/home/papercut`.
 
-When making these types of changes you should generally be using the `papercut` account (e.g. `sudo -iu papercut`) so it the install
-directory is `$HOME`. However you can also
-find the correct directory using other means. For example `~paperecut` or `getent passwd papercut | cut -d : -f 6`
+The `papercut` home directory name can be discovered using different means. For example in a modern shell script via `~paperecut` or `getent passwd papercut | cut -d : -f 6`
 
 ## macOS
 
