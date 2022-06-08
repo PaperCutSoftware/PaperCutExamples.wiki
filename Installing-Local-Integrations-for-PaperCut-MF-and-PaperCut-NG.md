@@ -6,7 +6,9 @@ Knowing the correct installation directory allows you to:
 
 * run the PaperCut MF `server-command` utility to configure internal PaperCut MF settings needed by your integration, or
 
-* install your integration into the correct directory, (NOTE: Installing third party files into the PaperCut MF installation directory is not generally recommended).
+* install your integration into the correct directory, (NOTE: Installing third party files into the PaperCut MF installation directory is not generally recommended)
+
+* installing or updating PaperCut MF files, for example payment gateway properties files.
 
 This information also applies to PaperCut NG as well. Just make the obvious changes.
 
