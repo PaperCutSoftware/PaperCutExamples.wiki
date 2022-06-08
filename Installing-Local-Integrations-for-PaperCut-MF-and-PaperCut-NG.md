@@ -33,7 +33,7 @@ or an example that runs `server-command` to update an advanced config key requir
 
 On GNU/Linux PaperCut MF is installed into the home directory of the `papercut` user.
 
-TOP TIP: When you create the `papercut` account (before installing PaperCut MF) set the new user's home directory to `/usr/local/papercut`, instead of `/home/papercut`)
+TOP TIP: When you create the `papercut` account (before installing PaperCut MF) set the new user's home directory to `/usr/local/papercut`, instead of `/home/papercut`.
 
 When making these types of changes you should generally be using the `papercut` account (e.g. `sudo -iu papercut`) so it the install
 directory is `$HOME`. However you can also
